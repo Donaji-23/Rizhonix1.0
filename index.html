@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#196b45" />
+  <meta name="description" content="Dashboard de Rizhonix: riego inteligente, fertirrigación y captación ambiental." />
+  <title>Rizhonix | Dashboard Inteligente</title>
+  <!-- CORREGIDO: el logo se encuentra en la raíz del repositorio -->
+  <link rel="icon" href="logo-rizhonix.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#" data-open="dashboard" aria-label="Rizhonix inicio">
+        <!-- CORREGIDO: ruta desde la raíz -->
+        <img src="logo-rizhonix.png" alt="Logotipo Rizhonix" />
+      </a>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="monitoreo"><span>◔</span> Monitoreo</button>
+        <button class="nav-item" data-page="riego"><span>♧</span> Riego</button>
+        <button class="nav-item" data-page="fertirrigacion"><span>⚗</span> Fertirrigación</button>
+        <button class="nav-item" data-page="captacion"><span>☁</span> Captación ambiental</button>
+        <button class="nav-item" data-page="historial"><span>▤</span> Historial</button>
+        <button class="nav-item" data-page="configuracion"><span>⚙</span> Configuración</button>
+      </nav>
+      <div class="online-box">
+        <div class="online-row"><span class="dot"></span> Sistema en línea</div>
+        <p>Última conexión: <strong id="lastConnection">Ahora</strong></p>
+        <p>Parcela 1 · Tierra Blanca</p>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <div class="top-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div><p class="eyebrow">RIZHONIX · AGRICULTURA INTELIGENTE</p><h1 id="pageTitle">Dashboard</h1></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Alertas" data-page="historial">🔔<small>2</small></button>
+        <div class="profile"><span>D</span><div>Donají<small>Productora</small></div></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="page active" id="dashboard" aria-label="Dashboard">
+        <div class="metrics-grid">
+          <article class="metric-card green"><div class="metric-head"><span class="metric-icon">♧</span><span>Humedad del suelo</span></div><strong id="soilMetric">62%</strong><em id="soilStatus">Óptimo</em><svg class="sparkline" viewBox="0 0 150 35"><polyline id="soilSparkline" points="0,22 18,27 36,18 54,21 72,14 90,23 108,28 126,16 150,21"/></svg></article>
+          <article class="metric-card orange"><div class="metric-head"><span class="metric-icon">♨</span><span>Temperatura</span></div><strong id="tempMetric">28.4 °C</strong><em id="tempStatus">Normal</em><svg class="sparkline" viewBox="0 0 150 35"><polyline id="tempSparkline" points="0,18 18,22 36,15 54,24 72,21 90,13 108,19 126,17 150,23"/></svg></article>
+          <article class="metric-card blue"><div class="metric-head"><span class="metric-icon">♧</span><span>Nivel de agua</span></div><strong id="waterMetric">70%</strong><em id="waterStatus">Bueno</em><svg class="sparkline" viewBox="0 0 150 35"><polyline id="waterSparkline" points="0,16 18,24 36,27 54,21 72,25 90,14 108,24 126,18 150,20"/></svg></article>
+          <article class="metric-card yellow"><div class="metric-head"><span class="metric-icon">☼</span><span>Energía solar</span></div><strong id="solarMetric">85%</strong><em id="solarStatus">Generación activa</em><svg class="sparkline" viewBox="0 0 150 35"><polyline id="solarSparkline" points="0,23 18,15 36,25 54,21 72,14 90,18 108,26 126,17 150,20"/></svg></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head"><div><p class="eyebrow">TENDENCIA</p><h2>Historial de humedad del suelo</h2></div><select class="input small" aria-label="Periodo"><option>7 días</option><option>30 días</option></select></div>
+            <svg class="area-chart" viewBox="0 0 700 235" role="img" aria-label="Gráfica de humedad de suelo"><defs><linearGradient id="fillGreen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#36a76a" stop-opacity=".22"/><stop offset="1" stop-color="#36a76a" stop-opacity=".02"/></linearGradient></defs><g class="grid-lines"><line x1="45" y1="25" x2="680" y2="25"/><line x1="45" y1="80" x2="680" y2="80"/><line x1="45" y1="135" x2="680" y2="135"/><line x1="45" y1="190" x2="680" y2="190"/></g><path id="soilArea" class="area" d="M45 135 L145 94 L245 138 L345 72 L445 70 L545 125 L680 105 L680 190 L45 190 Z"/><polyline id="soilSeries" class="series" points="45,135 145,94 245,138 345,72 445,70 545,125 680,105"/><g class="chart-labels"><text x="45" y="214">Lun</text><text x="145" y="214">Mar</text><text x="245" y="214">Mié</text><text x="345" y="214">Jue</text><text x="445" y="214">Vie</text><text x="545" y="214">Sáb</text><text x="655" y="214">Dom</text></g></svg>
+          </article>
+          <article class="panel system-panel"><div class="panel-head"><h2>Estado del sistema</h2><span class="pill success">Activo</span></div><div class="system-status"><div class="check">✓</div><div><strong id="systemOperation">Operación estable</strong><p id="systemMessage">Todo funciona correctamente</p></div></div><ul class="checks"><li>Riego automático <strong id="irrigationStatus">Activo</strong></li><li>Fertirrigación <strong id="fertigationStatus">Lista</strong></li><li>Captación ambiental <strong id="captureStatus">Activa</strong></li><li>Batería <strong id="batteryStatus">93%</strong></li></ul></article>
+          <article class="panel actions"><h2>Control rápido</h2><div class="action-grid"><button class="quick-action" data-action="riego">💧<span>Iniciar riego</span></button><button class="quick-action" data-action="fertirrigacion">⚗<span>Fertirrigación</span></button><button class="quick-action" data-action="captacion">☁<span>Captación</span></button><button class="quick-action danger" data-action="stop">□<span>Detener todo</span></button></div></article>
+          <article class="panel summary"><h2>Resumen de hoy</h2><div class="summary-grid"><div><span>💧</span><label>Agua utilizada</label><strong id="summaryWater">85 L</strong></div><div><span>⚗</span><label>Fertilizante aplicado</label><strong id="summaryFertilizer">1.2 L</strong></div><div><span>▣</span><label>Dispositivos</label><strong>8 / 8</strong></div><div><span>☼</span><label>Energía generada</label><strong id="summaryEnergy">0.48 kWh</strong></div></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="monitoreo" aria-label="Monitoreo en tiempo real">
+        <div class="section-header"><div><p class="eyebrow">SENSORES</p><h2>Monitoreo en tiempo real</h2><p>Lecturas actuales de la parcela y sus sectores.</p></div><button class="btn primary" id="updateReading">Actualizar lectura</button></div>
+        <div class="monitor-layout">
+          <article class="panel reading-list"><h2>Datos en tiempo real</h2><div class="reading"><span>♧ Humedad del suelo</span><strong id="readSoil">62%</strong><em id="readSoilStatus" class="pill success">Óptimo</em></div><div class="reading"><span>♨ Temperatura ambiente</span><strong id="readTemp">28.4 °C</strong><em id="readTempStatus" class="pill warn">Normal</em></div><div class="reading"><span>◉ Temperatura del suelo</span><strong id="readSoilTemp">24.1 °C</strong><em class="pill success">Óptimo</em></div><div class="reading"><span>💧 Nivel de agua</span><strong id="readWater">70%</strong><em class="pill info">Bueno</em></div><div class="reading"><span>☼ Energía solar</span><strong id="readSolar">85%</strong><em class="pill success">Activa</em></div></article>
+          <article class="panel"><h2>Sensores por zona</h2><table class="table"><thead><tr><th>Zona</th><th>Humedad</th><th>Temperatura</th><th>Estado</th></tr></thead><tbody><tr><td>Sector A</td><td id="sectorASoil">62%</td><td id="sectorATemp">28.4 °C</td><td><span class="pill success">Óptimo</span></td></tr><tr><td>Sector B</td><td id="sectorBSoil">58%</td><td id="sectorBTemp">27.9 °C</td><td><span class="pill success">Óptimo</span></td></tr><tr><td>Sector C</td><td id="sectorCSoil">65%</td><td id="sectorCTemp">29.1 °C</td><td><span class="pill warn">Revisar</span></td></tr><tr><td>Sector D</td><td id="sectorDSoil">60%</td><td id="sectorDTemp">28.2 °C</td><td><span class="pill success">Óptimo</span></td></tr></tbody></table></article>
+        </div>
+      </section>
+
+      <section class="page" id="riego" aria-label="Control de riego">
+        <div class="section-header"><div><p class="eyebrow">AUTOMATIZACIÓN</p><h2>Control de riego</h2><p>Programación y operación del riego inteligente.</p></div><button class="btn primary" data-toast="Nueva programación lista">+ Nuevo riego</button></div>
+        <div class="feature-cards"><article class="panel feature-status"><span class="big-icon blue-bg">💧</span><div><p>Estado del riego</p><strong>Activo</strong><small>Modo automático</small></div></article><article class="panel info-card"><p>Próximo riego programado</p><strong>Hoy · 04:10 p.m.</strong><small>Duración estimada: 20 min</small></article><article class="panel info-card"><p>Último riego</p><strong>Hoy · 08:15 a.m.</strong><small>Agua utilizada: <span id="lastIrrigationWater">85 L</span></small></article></div>
+        <article class="panel table-panel"><div class="panel-head"><h2>Programación de riego</h2><span class="pill success">Automático</span></div><table class="table schedule"><thead><tr><th>Hora</th><th>Duración</th><th>Días</th><th>Modo</th><th>Estado</th></tr></thead><tbody><tr><td>06:00 a.m.</td><td>20 min</td><td>Lu, Ma, Mi, Ju, Vi, Sá</td><td>Automático</td><td><label class="switch"><input type="checkbox" checked><span></span></label></td></tr><tr><td>01:00 p.m.</td><td>15 min</td><td>Lu, Ma, Mi, Ju, Vi</td><td>Automático</td><td><label class="switch"><input type="checkbox" checked><span></span></label></td></tr><tr><td>04:30 p.m.</td><td>20 min</td><td>Lu, Ma, Mi, Ju, Vi, Sá</td><td>Automático</td><td><label class="switch"><input type="checkbox" checked><span></span></label></td></tr></tbody></table></article>
+        <div class="two-columns"><article class="panel form-panel"><h2>Parámetros automáticos</h2><label>Humedad mínima del suelo <input value="45" type="number"> %</label><label>Humedad máxima del suelo <input value="70" type="number"> %</label><label>Tiempo mínimo entre riegos <input value="4" type="number"> horas</label></article><article class="panel bar-panel"><h2>Consumo de agua · 7 días</h2><div class="bars"><i style="height:56%"></i><i style="height:43%"></i><i style="height:78%"></i><i style="height:65%"></i><i style="height:48%"></i><i style="height:72%"></i><i style="height:51%"></i></div><div class="bar-labels"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div></article></div>
+      </section>
+
+      <section class="page" id="fertirrigacion" aria-label="Fertirrigación">
+        <div class="section-header"><div><p class="eyebrow">NUTRICIÓN CONTROLADA</p><h2>Fertirrigación</h2><p>Aplicación precisa de nutrientes durante el riego.</p></div><button class="btn primary" data-toast="Aplicación programada">Programar aplicación</button></div>
+        <div class="feature-cards"><article class="panel feature-status"><span class="big-icon green-bg">⚗</span><div><p>Estado</p><strong>Activa</strong><small>Modo automático</small></div></article><article class="panel tank-card"><p>Tanque A · NPK</p><strong id="tankAValue">60%</strong><div class="progress"><span id="tankABar" style="width:60%"></span></div></article><article class="panel tank-card"><p>Tanque B · Micro</p><strong id="tankBValue">40%</strong><div class="progress orange-p"><span id="tankBBar" style="width:40%"></span></div></article></div>
+        <article class="panel table-panel"><h2>Programación de fertirrigación</h2><table class="table"><thead><tr><th>Hora</th><th>Fórmula</th><th>Cantidad</th><th>Días</th><th>Estado</th></tr></thead><tbody><tr><td>06:00 a.m.</td><td>NPK + Micro</td><td>1.0 L A + 0.5 L B</td><td>Lu, Mi, Vi</td><td><span class="pill success">Activa</span></td></tr><tr><td>04:30 p.m.</td><td>NPK + Micro</td><td>1.0 L A + 0.5 L B</td><td>Lu, Mi, Vi</td><td><span class="pill success">Activa</span></td></tr></tbody></table></article>
+        <article class="panel param-row"><div><label>EC objetivo</label><strong>1.2 – 1.6 mS/cm</strong></div><div><label>pH objetivo</label><strong>5.8 – 6.5</strong></div><div><label>Tiempo de inyección</label><strong>15 min</strong></div></article>
+      </section>
+
+      <section class="page" id="captacion" aria-label="Captación ambiental">
+        <div class="section-header"><div><p class="eyebrow">AGUA COMPLEMENTARIA</p><h2>Captación ambiental</h2><p>Seguimiento de la condensación de humedad del ambiente.</p></div></div>
+        <div class="feature-cards"><article class="panel feature-status"><span class="big-icon green-bg">☁</span><div><p>Estado de captación</p><strong>Activa</strong><small>Modo automático</small></div></article><article class="panel info-card"><p>Agua generada hoy</p><strong id="capturedToday">12.4 L</strong><small>Acumulado semanal: <span id="capturedWeek">86.7 L</span></small></article><article class="panel tank-card"><p>Depósito de agua captada</p><strong id="captureTankValue">65%</strong><div class="progress"><span id="captureTankBar" style="width:65%"></span></div><small><span id="captureTankLiters">65</span> L / 100 L</small></article></div>
+        <div class="two-columns"><article class="panel chart-panel"><h2>Producción de agua · 7 días</h2><svg class="area-chart small-chart" viewBox="0 0 520 220"><defs><linearGradient id="fillBlue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2488dd" stop-opacity=".22"/><stop offset="1" stop-color="#2488dd" stop-opacity=".02"/></linearGradient></defs><path class="blue-area" d="M35 130 L105 76 L175 104 L245 120 L315 69 L385 96 L485 111 L485 180 L35 180 Z"/><polyline class="blue-series" points="35,130 105,76 175,104 245,120 315,69 385,96 485,111"/></svg></article><article class="panel env-list"><h2>Parámetros ambientales</h2><p>Humedad ambiente <strong id="ambientHumidity">48%</strong></p><p>Temperatura ambiente <strong id="ambientTemp">28.4 °C</strong></p><p>Tiempo mínimo del condensador <strong>15 min</strong></p><p>Ventilación <strong>Media</strong></p></article></div>
+      </section>
+
+      <section class="page" id="historial" aria-label="Historial">
+        <div class="section-header"><div><p class="eyebrow">REPORTES</p><h2>Historial de eventos</h2><p>Registros recientes del funcionamiento del sistema.</p></div><button class="btn primary" id="exportBtn">Exportar CSV</button></div>
+        <article class="panel history-panel"><div class="filters"><select class="input"><option>Todos los datos</option><option>Riego</option><option>Captación</option></select><input class="input" type="date" value="2026-05-23"></div><table class="table" id="historyTable"><thead><tr><th>Fecha y hora</th><th>Evento / dato</th><th>Valor</th><th>Unidad</th><th>Origen</th></tr></thead><tbody><tr><td>23/05/2026 · 10:30</td><td>Humedad del suelo</td><td>62</td><td>%</td><td>Sensor 1</td></tr><tr><td>23/05/2026 · 10:30</td><td>Temperatura ambiente</td><td>28.4</td><td>°C</td><td>Sensor 2</td></tr><tr><td>23/05/2026 · 08:15</td><td>Riego ejecutado</td><td>25</td><td>min</td><td>Sistema</td></tr><tr><td>23/05/2026 · 08:15</td><td>Agua utilizada</td><td>85</td><td>L</td><td>Sistema</td></tr><tr><td>22/05/2026 · 16:30</td><td>Agua captada</td><td>12.4</td><td>L</td><td>Condensador</td></tr></tbody></table></article>
+      </section>
+
+      <section class="page" id="configuracion" aria-label="Configuración">
+        <div class="section-header"><div><p class="eyebrow">AJUSTES</p><h2>Configuración del sistema</h2><p>Datos de la parcela y parámetros operativos.</p></div></div>
+        <form class="settings-grid" id="settingsForm"><article class="panel form-panel"><h2>Información general</h2><label>Nombre del sistema <input name="systemName" value="RIZHONIX · Parcela 1"></label><label>Ubicación <input name="location" value="Tierra Blanca, Veracruz"></label><label>Zona horaria <select name="timezone"><option>GMT-06:00 · Ciudad de México</option></select></label><label>Unidad de volumen <select name="unit"><option>Litros (L)</option><option>Galones (gal)</option></select></label></article><article class="panel form-panel"><h2>Parámetros de riego</h2><label>Humedad mínima <input name="minHumidity" value="45" type="number"> %</label><label>Humedad máxima <input name="maxHumidity" value="70" type="number"> %</label><label>Tiempo mínimo entre riegos <input name="wait" value="4" type="number"> horas</label><label>Duración máxima <input name="duration" value="60" type="number"> min</label></article><button class="btn primary save-btn" type="submit">Guardar cambios</button></form>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Navegación móvil"><button class="mobile-item active" data-page="dashboard"><span>⌂</span>Inicio</button><button class="mobile-item" data-page="monitoreo"><span>◔</span>Monitoreo</button><button class="mobile-item" data-page="riego"><span>♧</span>Riego</button><button class="mobile-item" data-page="fertirrigacion"><span>⚗</span>Nutrición</button><button class="mobile-item" data-page="configuracion"><span>•••</span>Más</button></nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
